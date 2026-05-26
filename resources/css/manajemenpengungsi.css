@@ -1,0 +1,399 @@
+/* Global Styling */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #feeed4;
+}
+
+header {
+    background: #063048;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 9%;
+}
+
+.logo {
+    font-size: 25px;
+    color: #c0131e;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    text-shadow: 0 0 25px white;
+    transform: scale(1.1);
+}
+
+span {
+    color: #feeed4;
+}
+
+.navbar {
+    list-style: none;
+}
+
+.navbar li {
+    display: inline-block;
+    padding: 0 20px;
+}
+
+.navbar li a {
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    transition: color 0.3s ease; 
+}
+
+.navbar li a:hover, 
+.navbar li a:focus, 
+.navbar li a:active {
+    color: #c0131e;
+    background-color: transparent;
+}
+
+button {
+    padding: 9px 25px;
+    background-color: #c0131e;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #770202;
+}
+
+main {
+    padding: 2rem 9%;
+}
+
+.filter-section {
+    margin-bottom: 20px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+/* Dropdown Styling */
+.navbar li {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #063048;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 5px;
+}
+
+.navbar li:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover,
+.dropdown-content a:focus,
+.dropdown-content a:active {
+    background-color: #c0131e; 
+    color: white; 
+}
+
+/*Tombol Styling (global)*/
+button.edit-btn, button.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+button.edit-btn i, button.delete-btn i {
+    font-size: 20px;
+    color: #063048;
+}
+
+button.edit-btn:hover i {
+    color: #c0131e;
+}
+
+button.delete-btn:hover i {
+    color: #770202;
+}
+
+
+/* Page Daftar Pengungsi */
+.pengungsi-page .table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.pengungsi-page .pengungsi-list {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 15px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; 
+}
+
+.pengungsi-page .pengungsi-list th, 
+.pengungsi-page .pengungsi-list td {
+    font-size: 14px;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.pengungsi-page .pengungsi-list th {
+    background-color: #063048;
+    color: white;
+}
+
+.pengungsi-page .pengungsi-list td {
+    border-bottom: 1px solid #ddd;
+}
+
+.pengungsi-page .pengungsi-list tr:hover {
+    background-color: #f2f2f2;
+}
+
+.pengungsi-page .pengungsi-list th:first-child {
+    border-top-left-radius: 15px;
+}
+
+.pengungsi-page .pengungsi-list th:last-child {
+    border-top-right-radius: 15px;
+}
+
+.pengungsi-page .pengungsi-list tr:last-child td:first-child {
+    border-bottom-left-radius: 15px;
+}
+
+.pengungsi-page .pengungsi-list tr:last-child td:last-child {
+    border-bottom-right-radius: 15px;
+}
+
+/* Untuk membuat tabel lebih responsif */
+@media (max-width: 768px) {
+    .pengungsi-page .pengungsi-list {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .pengungsi-page .pengungsi-list th, .pengungsi-page .pengungsi-list td {
+        white-space: nowrap;
+    }
+}
+
+
+/* Page Add Pengungsi */
+.add-pengungsi-page .form-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.add-pengungsi-page form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 20px;
+}
+
+.add-pengungsi-page form label {
+    font-weight: 600;
+    display: block;
+    margin: 10px 0 5px;
+}
+
+.add-pengungsi-page form input, 
+.add-pengungsi-page form select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.add-pengungsi-page .submit-btn {
+    grid-column: span 2;
+    padding: 12px;
+    background-color: #c0131e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.add-pengungsi-page .submit-btn:hover {
+    background-color: #a00f1a;
+}
+
+@media (max-width: 768px) {
+    .add-pengungsi-page form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Page Biodata Pengungsi */
+
+.biodata-section {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Membuat bayangan lembut */
+    text-align: left;
+    position: relative;
+}
+
+.biodata-section h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #063048;
+}
+
+.biodata-section p {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #555;
+    display: flex;
+    align-items: center;
+}
+
+.biodata-section p strong {
+    color: #063048;
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #c0131e;
+    font-weight: bold;
+    text-align: center;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+    color: #770202;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .biodata-section {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .biodata-section h1 {
+        font-size: 24px;
+    }
+
+    .biodata-section p {
+        font-size: 16px;
+    }
+}
+
+
+/* Page Daftar Camp */
+.daftar-camp-page .camp-table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.daftar-camp-page .camp-list {
+    width: 100%; 
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 15px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.daftar-camp-page .camp-list th, 
+.daftar-camp-page .camp-list td {
+    font-size: 14px;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.daftar-camp-page .camp-list th {
+    background-color: #063048; 
+    color: white;
+}
+
+.daftar-camp-page .camp-list td {
+    border-bottom: 1px solid #ddd; 
+}
+
+.daftar-camp-page .camp-list tr:last-child td {
+    border-bottom: none; 
+}
+
+.daftar-camp-page .camp-list th:first-child {
+    border-top-left-radius: 15px; 
+}
+
+.daftar-camp-page .camp-list th:last-child {
+    border-top-right-radius: 15px; 
+}
+
+.daftar-camp-page .camp-list tr:last-child td:first-child {
+    border-bottom-left-radius: 15px; 
+}
+
+.daftar-camp-page .camp-list tr:last-child td:last-child {
+    border-bottom-right-radius: 15px; 
+}
+
+.daftar-camp-page .camp-list tr:hover {
+    background-color: #f2f2f2; 
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .daftar-camp-page .camp-list {
+        min-width: 600px;
+    }
+}

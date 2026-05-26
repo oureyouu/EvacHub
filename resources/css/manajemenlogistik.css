@@ -1,0 +1,480 @@
+/* Global Styling */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #feeed4;
+}
+
+header {
+    background: #063048;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 9%;
+}
+
+.logo {
+    font-size: 25px;
+    color: #c0131e;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    text-shadow: 0 0 25px white;
+    transform: scale(1.1);
+}
+
+span {
+    color: #feeed4;
+}
+
+.navbar {
+    list-style: none;
+}
+
+.navbar li {
+    display: inline-block;
+    padding: 0 20px;
+}
+
+.navbar li a {
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    transition: color 0.3s ease; 
+}
+
+.navbar li a:hover, 
+.navbar li a:focus, 
+.navbar li a:active {
+    color: #c0131e;
+    background-color: transparent;
+}
+
+button {
+    padding: 9px 25px;
+    background-color: #c0131e;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #770202;
+}
+
+main {
+    padding: 2rem 9%;
+}
+
+.filter-section {
+    margin-bottom: 20px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+select {
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+/* Dropdown Styling */
+.navbar li {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #063048;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 5px;
+}
+
+.navbar li:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover,
+.dropdown-content a:focus,
+.dropdown-content a:active {
+    background-color: #c0131e; 
+    color: white; 
+}
+
+/*Tombol Styling (global)*/
+button.edit-btn, button.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+button.edit-btn i, button.delete-btn i {
+    font-size: 20px;
+    color: #063048;
+}
+
+button.edit-btn:hover i {
+    color: #c0131e;
+}
+
+button.delete-btn:hover i {
+    color: #770202;
+}
+
+
+/* Page Daftar Logistik */
+.logistik-page .table-container {
+    overflow-x: auto;  
+    margin-top: 20px;
+}
+
+.logistik-page .logistik-list {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.logistik-page .logistik-list th, .logistik-page .logistik-list td {
+    font-size: 14px;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.logistik-page .logistik-list th {
+    background-color: #063048;
+    color: white;
+}
+
+.logistik-page .logistik-list td {
+    border-bottom: 1px solid #ddd;
+}
+
+.logistik-page .logistik-list tr:hover {
+    background-color: #f2f2f2;
+}
+
+.logistik-page .logistik-list th:first-child {
+    border-top-left-radius: 15px;
+}
+
+.logistik-page .logistik-list th:last-child {
+    border-top-right-radius: 15px;
+}
+
+.logistik-page .logistik-list tr:last-child td:first-child {
+    border-bottom-left-radius: 15px;
+}
+
+.logistik-page .logistik-list tr:last-child td:last-child {
+    border-bottom-right-radius: 15px;
+}
+
+/* tabel lebih responsif */
+@media (max-width: 768px) {
+    .logistik-page .logistik-list {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .logistik-page .logistik-list th, .logistik-page .logistik-list td {
+        white-space: nowrap;
+    }
+}
+
+
+/* Page Add Logistik */
+.add-logistik-page .form-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.add-logistik-page form {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    grid-gap: 20px;
+}
+
+.add-logistik-page form label {
+    font-weight: 600;
+    display: block;
+    margin: 10px 0 5px;
+}
+
+.add-logistik-page form input, .add-logistik-page form select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.add-logistik-page .submit-btn {
+    grid-column: span 2;
+    padding: 12px;
+    background-color: #c0131e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.add-logistik-page .submit-btn:hover {
+    background-color: #a00f1a;
+}
+
+@media (max-width: 768px) {
+    .add-logistik-page form {
+        grid-template-columns: 1fr; 
+    }
+}
+
+
+/* Page Form Distribusi Logistik */
+.form-distribusi-page .form-container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-distribusi-page form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 20px;
+}
+
+.form-distribusi-page form label {
+    font-weight: 600;
+    display: block;
+    margin: 10px 0 5px;
+}
+
+.form-distribusi-page form input, .form-distribusi-page form select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.form-distribusi-page .submit-btn {
+    grid-column: span 2;
+    padding: 12px;
+    background-color: #c0131e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.form-distribusi-page .submit-btn:hover {
+    background-color: #a00f1a;
+}
+
+@media (max-width: 768px) {
+    .form-distribusi-page form {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Page Daftar Distribusi */
+.distribusi-page .table-container {
+    overflow-x: auto; 
+    margin-bottom: 20px;
+}
+
+.distribusi-page .distribusi-list {
+    width: 100%; 
+    border-collapse: collapse;
+    min-width: 1000px; 
+}
+
+.distribusi-page .distribusi-list th, 
+.distribusi-page .distribusi-list td {
+    font-size: 14px;
+    padding: 8px;
+    text-align: left;
+    white-space: nowrap; 
+}
+
+.distribusi-page .distribusi-list th {
+    background-color: #063048;
+    color: white;
+}
+
+.distribusi-page .distribusi-list td {
+    border-bottom: 1px solid #ddd;
+}
+
+.distribusi-page .distribusi-list tr:last-child td {
+    border-bottom: none;
+}
+
+.distribusi-page .distribusi-list th:first-child {
+    border-top-left-radius: 15px;
+}
+
+.distribusi-page .distribusi-list th:last-child {
+    border-top-right-radius: 15px;
+}
+
+.distribusi-page .distribusi-list tr:last-child td:first-child {
+    border-bottom-left-radius: 15px;
+}
+
+.distribusi-page .distribusi-list tr:last-child td:last-child {
+    border-bottom-right-radius: 15px;
+}
+
+.distribusi-page .distribusi-list tr:hover {
+    background-color: #f2f2f2;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .distribusi-page .distribusi-list th, 
+    .distribusi-page .distribusi-list td {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    .distribusi-page .table-container {
+        overflow-x: auto; 
+    }
+
+    .distribusi-page .distribusi-list {
+        min-width: 600px; 
+    }
+}
+
+.distribusi-page button.edit-btn, .distribusi-page button.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.distribusi-page button.edit-btn i, .distribusi-page button.delete-btn i {
+    font-size: 20px;
+    color: #063048;
+}
+
+.distribusi-page button.edit-btn:hover i {
+    color: #c0131e;
+}
+
+.distribusi-page button.delete-btn:hover i {
+    color: #770202;
+}
+
+/* Page Stok Logistik per Camp */
+.camp-logistik-page .camp-table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.camp-logistik-page .camp-logistik-list {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.camp-logistik-page .camp-logistik-list th, .camp-logistik-page .camp-logistik-list td {
+    font-size: 14px;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.camp-logistik-page .camp-logistik-list th {
+    background-color: #063048;
+    color: white;
+}
+
+.camp-logistik-page .camp-logistik-list td {
+    border-bottom: 1px solid #ddd;
+}
+
+.camp-logistik-page .camp-logistik-list tr:hover {
+    background-color: #f2f2f2;
+}
+
+.camp-logistik-page .camp-logistik-list th:first-child {
+    border-top-left-radius: 15px;
+}
+
+.camp-logistik-page .camp-logistik-list th:last-child {
+    border-top-right-radius: 15px;
+}
+
+.camp-logistik-page .camp-logistik-list tr:last-child td:first-child {
+    border-bottom-left-radius: 15px;
+}
+
+.camp-logistik-page .camp-logistik-list tr:last-child td:last-child {
+    border-bottom-right-radius: 15px;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .camp-logistik-page .camp-logistik-list {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .camp-logistik-page .camp-logistik-list th, .camp-logistik-page .camp-logistik-list td {
+        padding: 8px;
+    }
+}
+
